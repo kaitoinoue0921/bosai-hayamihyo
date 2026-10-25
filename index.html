@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>うちは何をいくつ？家族構成で出す防災備蓄の早見表</title>
+<meta name="description" content="家族の人数と日数を入れると、水・食料・簡易トイレの必要数が出ます。買った・置き場所・期限のチェックはこの端末に保存されます。数量の基準は自治体の資料に基づきます。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%8F%A0</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="canonical" href="https://kaitoinoue0921.github.io/bosai-hayamihyo/">
+<meta property="og:type" content="article"><meta property="og:locale" content="ja_JP"><meta property="og:title" content="うちは何をいくつ？家族構成で出す防災備蓄の早見表"><meta property="og:url" content="https://kaitoinoue0921.github.io/bosai-hayamihyo/">
+<style>
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.inputs label{display:flex;flex-direction:column;font-size:.9rem;color:var(--ink-soft)}
+.inputs input,.inputs select{font:inherit;font-size:1rem;padding:8px;border:1px solid var(--rule-strong);border-radius:6px;background:var(--surface);color:var(--ink)}
+.result td.n{font-weight:700;font-size:1.1rem;white-space:nowrap}
+.item{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.item .fields{grid-column:2;display:flex;flex-wrap:wrap;gap:8px}
+.item .fields input{font:inherit;font-size:.9rem;padding:5px 8px;border:1px solid var(--rule-strong);border-radius:6px;background:var(--surface);color:var(--ink);min-width:0}
+.item .fields input[type=text]{flex:1 1 160px}
+.item.done .nm{color:var(--ink-soft);text-decoration:line-through}
+.item .links a{margin-right:12px;font-size:.9rem}
+.soon{color:var(--accent);font-weight:700}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap"><a class="brand" href="./">防災備蓄の早見表</a></div></header>
+<main class="wrap">
+<h1>うちは何をいくつ？家族構成で出す防災備蓄の早見表</h1>
+<p class="lead">家族の人数と日数を入れると、水・食料・簡易トイレの必要数が出ます。下のチェック欄は、買ったか、どこに置いたか、いつまでかを書いておくためのもので、この端末のブラウザにだけ保存されます。サーバーには送られません。</p>
+
+<section class="now-panel">
+<h2>1. 人数と日数を入れる</h2>
+<div class="inputs">
+<label>大人・中高生<input id="adult" type="number" min="0" max="20" value="2" inputmode="numeric"></label>
+<label>小学生以下の子ども<input id="child" type="number" min="0" max="20" value="1" inputmode="numeric"></label>
+<label>乳児（おむつの年齢）<input id="baby" type="number" min="0" max="10" value="0" inputmode="numeric"></label>
+<label>何日分<select id="days"><option value="3" selected>3日分（最低ライン）</option><option value="7">7日分（できれば）</option></select></label>
+</div>
+<p class="note">乳児も水と食事は人数に数えています。簡易トイレの回数だけは、おむつを使う乳児を除いて数えます。</p>
+</section>
+
+<section>
+<h2>2. 必要な数</h2>
+<div class="tscroll"><table class="t result">
+<thead><tr><th>品目</th><th>必要数</th><th>計算</th></tr></thead>
+<tbody>
+<tr><td>飲料水</td><td class="n" id="r-water"></td><td id="c-water"></td></tr>
+<tr><td>食料</td><td class="n" id="r-food"></td><td id="c-food"></td></tr>
+<tr><td>簡易トイレ</td><td class="n" id="r-toilet"></td><td id="c-toilet"></td></tr>
+</tbody></table></div>
+<p>水は1人1日3リットル、食事は1人1日3食を基準にしています。成人1人の3日分なら、水9リットル（500ミリリットルのペットボトルで18本）、食べものが9食分（約6000キロカロリー）です<sup>1</sup>。簡易トイレは、内閣府の避難所トイレのガイドラインが1人1日5回を前提にしていて、5回×人数×3日分（できれば1週間分）で数えます<sup>2</sup><sup>3</sup>。</p>
+<p class="judge">水の3リットルを飲み水だけの量とする資料と、生活用水を含む量とする資料があり、資料によって読み方が分かれます。ここでは飲み水として数えているので、手洗いや食器洗いの水は別に考えてください。</p>
+<p class="note">カセットボンベの数量には、確認できた自治体の資料に基準の記載がなかったので、計算に入れていません。ガスが止まると食事に困ったという記録があり、卓上コンロを備える意味はあります<sup>3</sup>。持っている本数は下の欄に自分で記録してください。</p>
+</section>
+
+<section>
+<h2>3. 買った・置き場所・期限のチェック</h2>
+<p>期限は、食べ物なら箱や缶に書いてある日付を入れます。期限まで30日を切ると赤く出ます。</p>
+<div id="items"></div>
+<p><button id="reset" type="button" style="font:inherit;padding:6px 12px">チェックを全部消す</button></p>
+</section>
+
+<section>
+<h2>4. 回し方：ローリングストック</h2>
+<p>使わずに期限が切れると、買った意味がなくなります。普段から食べる缶詰やレトルト、パックごはんを少し多めに買い、古い順に食べて、食べた分をすぐ買い足す方法があります。青森県の資料は、消費期限が9か月から1年ほどのものを選んで続ければ、約9か月で備蓄品がすべて新しくなると説明しています<sup>1</sup>。</p>
+<p>点検の日を決めておくと忘れません。3月11日と9月1日は覚えやすい日の例です。この日に、この表を開いて期限を見直します。</p>
+</section>
+
+<section>
+<h2>5. 家に合わせて足すもの</h2>
+<p>横浜市の資料が挙げている、家族の状況別の追加品です<sup>3</sup>。</p>
+<ul>
+<li>乳幼児がいる家：ミルク、ほ乳びん、離乳食、スプーン、おむつ、おしりふき、着替え、ベビー毛布、おんぶひも</li>
+<li>要介護の人がいる家：着替え、おむつ、障害者手帳、補助具の予備</li>
+<li>妊婦がいる家：さらし、脱脂綿、ガーゼ、母子手帳、新生児用品</li>
+<li>女性がいる家：生理用品</li>
+<li>食物アレルギーがある人：自分に合う食べものを選んで備える。薬やアレルギー対応食品は災害時に手に入らないことがあるので、多めに持つ<sup>1</sup></li>
+</ul>
+</section>
+
+<footer>
+<p class="note"><b>【PR】</b>このページの商品リンクはアフィリエイトリンクで、購入されると紹介料が入ります。Amazonのアソシエイトとして、当メディアは適格販売により収入を得ています。リンクは特定の商品の推薦ではなく、その品目の検索結果です。何を選ぶかは、紹介料ではなく、家族の人数と保管場所で決めてください。</p>
+<h3>出典</h3>
+<ol class="src">
+<li><a href="https://www.pref.aomori.lg.jp/soshiki/kikikanri/bousai/rolling_stock.html">青森県 ローリングストック（2020年2月更新）</a>：水・食料の量、9か月で入れ替わる運用、乳幼児と薬・アレルギーへの注意</li>
+<li><a href="https://www.city.hiroshima.lg.jp/saigaiinfo/saigai/1021018/1025517/1049251.html">広島市 災害用トイレ</a>：簡易トイレは5回×人数×3日分（できれば1週間分）。根拠は内閣府「避難所におけるトイレの確保・管理ガイドライン」</li>
+<li><a href="https://www.city.yokohama.lg.jp/kurashi/bousai-kyukyu-bohan/bousai-saigai/wagaya/jishin/bichikuhin/bitiku.html">横浜市 備蓄品</a>：水9リットル、トイレパック15個（3日分）、家族状況別の追加品</li>
+</ol>
+<p class="note">自治体の資料は更新されます。お住まいの市区町村の最新の案内も確認してください。作者は医学生で、防災の専門家ではありません。数量は上の資料から機械的に計算したものです。</p>
+</footer>
+</main>
+<script>
+const ITEMS = [
+  {id:'water', nm:'飲料水（2Lペットボトル・ケース）', q:'水 2L 24本 ケース', rk:'水 2L 24本'},
+  {id:'staple', nm:'主食（アルファ化米・パックごはん・乾パンなど）', q:'アルファ化米 非常食', rk:'アルファ化米 非常食'},
+  {id:'side', nm:'おかず（缶詰・レトルト）', q:'缶詰 レトルト 保存食 セット', rk:'缶詰 保存食 セット'},
+  {id:'toilet', nm:'簡易トイレ', q:'簡易トイレ 防災 50回', rk:'簡易トイレ 防災 50回'},
+  {id:'gas', nm:'カセットボンベ（本数は自分で記録）', q:'カセットボンベ 6本', rk:'カセットボンベ 6本'}
+];
+const AMZ='gadgetlog0921-22', RK='58cc0d02.af3f8ff5.58cc0d03.800ac399';
+const amz=q=>`https://www.amazon.co.jp/s?k=${encodeURIComponent(q)}&tag=${AMZ}`;
+const rk=q=>{const t=encodeURIComponent(`https://search.rakuten.co.jp/search/mall/${encodeURIComponent(q)}/`);return `https://hb.afl.rakuten.co.jp/hgc/${RK}/?pc=${t}&m=${t}`};
+const KEY='bosai-hayamihyo-v1';
+let st={}; try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const num=id=>Math.max(0,parseInt($(id).value)||0);
+function calc(){
+  const a=num('adult'),c=num('child'),b=num('baby'),d=parseInt($('days').value),p=a+c+b;
+  $('r-water').textContent=(p*3*d)+' L（2L×'+Math.ceil(p*3*d/2)+'本）';
+  $('c-water').textContent='3L × '+p+'人 × '+d+'日';
+  $('r-food').textContent=(p*3*d)+' 食';
+  $('c-food').textContent='3食 × '+p+'人 × '+d+'日';
+  $('r-toilet').textContent=((a+c)*5*d)+' 回分';
+  $('c-toilet').textContent='5回 × '+(a+c)+'人（乳児を除く） × '+d+'日';
+  ['adult','child','baby','days'].forEach(k=>st[k]=$(k).value); save();
+}
+function render(){
+  $('items').innerHTML=ITEMS.map(i=>{
+    const s=st['i_'+i.id]||{};
+    return `<div class="item${s.done?' done':''}" data-id="${i.id}">
+<input type="checkbox" ${s.done?'checked':''} aria-label="買った">
+<div><span class="nm">${i.nm}</span> <span class="links"><a href="${amz(i.q)}" target="_blank" rel="noopener sponsored">Amazon</a><a href="${rk(i.rk)}" target="_blank" rel="noopener sponsored">楽天</a></span></div>
+<div class="fields"><input type="text" placeholder="置き場所" value="${(s.place||'').replace(/"/g,'&quot;')}"><input type="date" value="${s.exp||''}" aria-label="期限"><span class="exp"></span></div></div>`}).join('');
+  document.querySelectorAll('.item').forEach(el=>{
+    const id=el.dataset.id, g=()=>st['i_'+id]=st['i_'+id]||{};
+    const [cb,pl,ex]=el.querySelectorAll('input');
+    const upd=()=>{const e=g().exp,o=el.querySelector('.exp');o.textContent='';o.className='exp';
+      if(e){const days=Math.ceil((new Date(e)-new Date())/864e5);
+        if(days<0){o.textContent='期限切れ';o.className='exp soon'}else if(days<=30){o.textContent='あと'+days+'日';o.className='exp soon'}}};
+    cb.onchange=()=>{g().done=cb.checked;el.classList.toggle('done',cb.checked);save()};
+    pl.oninput=()=>{g().place=pl.value;save()};
+    ex.onchange=()=>{g().exp=ex.value;save();upd()};
+    upd();
+  });
+}
+['adult','child','baby','days'].forEach(k=>{if(st[k]!=null)$(k).value=st[k];$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+$('reset').onclick=()=>{if(confirm('チェック・置き場所・期限を全部消します。人数の入力は残ります。')){Object.keys(st).filter(k=>k.startsWith('i_')).forEach(k=>delete st[k]);save();render()}};
+calc();render();
+</script>
+</body>
+</html>
